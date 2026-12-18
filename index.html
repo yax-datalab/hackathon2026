@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Hackathon | Dr. Luis Osorio Olvera</title>
+    
+    <!-- Tailwind CSS para los estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración personalizada de Tailwind y CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        talavera: {
+                            blue: '#123F91',
+                            dark: '#0B2D6B',
+                            light: '#EEF4FC',
+                            white: '#FFFEFA',
+                            cream: '#F8F4EA',
+                            accent: '#E59A16',
+                            green: '#2F6B43',
+                            gold: '#C98210'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    boxShadow: {
+                        ceramic: '0 8px 25px rgba(18, 63, 145, 0.10)',
+                        'ceramic-lg': '0 14px 40px rgba(18, 63, 145, 0.14)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --tal-blue: #123F91;
+            --tal-dark: #0B2D6B;
+            --tal-cream: #F8F4EA;
+            --tal-white: #FFFEFA;
+            --tal-orange: #E59A16;
+            --tal-green: #2F6B43;
+        }
+
+        /* Configuración mejorada para la imagen de fondo Talavera */
+body {
+    background-color: #FFFEFA;
+    background-image: url('img/fondo.png');
+    background-repeat: repeat-y; /* Permite repetir verticalmente si la página es larga */
+    background-position: center top;
+    background-size: 100% auto; /* Mantiene la proporción natural del diseño lateral */
+    background-attachment: scroll; /* Cambia a scroll para evitar saltos en navegadores móviles */
+}
+
+/* Ajuste específico para celulares (pantallas menores a 768px) */
+@media (max-width: 767px) {
+    body {
+        /* En pantallas pequeñas, contener la imagen evita que tape el contenido central */
+        background-size: contain; 
+        background-attachment: scroll;
+    }
+}
+
+        .bg-talavera-pattern,
+        .bg-talavera-white {
+            background-color: rgba(255, 254, 250, 0.72) !important;
+            background-image: none !important;
+        }
+
+        .talavera-motif { display: none; }
+
+        .bg-talavera-pattern {
+            background-color: var(--tal-cream);
+            background-image:
+                radial-gradient(circle at 50% 50%, rgba(18,63,145,.045) 0 2px, transparent 2.5px),
+                linear-gradient(90deg, transparent 49.5%, rgba(18,63,145,.035) 49.5% 50.5%, transparent 50.5%),
+                linear-gradient(0deg, transparent 49.5%, rgba(18,63,145,.035) 49.5% 50.5%, transparent 50.5%);
+            background-size: 44px 44px;
+        }
+
+        .talavera-border {
+            border: 2px solid var(--tal-blue);
+            position: relative;
+            border-radius: 12px;
+        }
+
+        .talavera-border::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(18,63,145,.28);
+            border-radius: 7px;
+            pointer-events: none;
+        }
+
+        .talavera-border::after {
+            content: '';
+            position: absolute;
+            width: 42px;
+            height: 8px;
+            left: 50%;
+            top: -5px;
+            transform: translateX(-50%);
+            background: var(--tal-cream);
+            border-left: 2px solid var(--tal-blue);
+            border-right: 2px solid var(--tal-blue);
+            pointer-events: none;
+        }
+
+        .tab-active {
+            background-color: var(--tal-blue);
+            color: #fff;
+            border-color: var(--tal-blue);
+            box-shadow: 0 5px 14px rgba(18,63,145,.15);
+        }
+
+        .tab-inactive {
+            background-color: rgba(255,254,250,.75);
+            color: var(--tal-blue);
+            border-color: var(--tal-blue);
+        }
+
+        .tab-inactive:hover { background-color: #EEF4FC; }
+
+        .logo-ceramic {
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--tal-white);
+            box-shadow:
+                0 4px 16px rgba(11,45,107,.16),
+                0 0 0 5px rgba(255,254,250,.95),
+                0 0 0 7px rgba(18,63,145,.18);
+        }
+
+        .hero-ceramic { position: relative; display: inline-block; }
+
+        .hero-ceramic::before,
+        .hero-ceramic::after {
+            content: '';
+            position: absolute;
+            border: 1px solid rgba(18,63,145,.22);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-ceramic::before { inset: -12px; }
+        .hero-ceramic::after { inset: -21px; border-color: rgba(229,154,22,.24); }
+
+        .ceramic-divider {
+            height: 10px;
+            width: min(300px, 75%);
+            margin: 0 auto;
+            background: linear-gradient(90deg,
+                transparent 0 8%, var(--tal-blue) 8% 28%,
+                var(--tal-orange) 28% 34%, var(--tal-blue) 34% 66%,
+                var(--tal-orange) 66% 72%, var(--tal-blue) 72% 92%,
+                transparent 92%);
+            clip-path: polygon(0 50%, 8% 0, 28% 0, 34% 50%, 40% 0, 60% 0,
+                66% 50%, 72% 0, 92% 0, 100% 50%, 92% 100%, 72% 100%,
+                66% 50%, 60% 100%, 40% 100%, 34% 50%, 28% 100%, 8% 100%);
+            opacity: .8;
+        }
+
+        .info-card { box-shadow: 0 8px 25px rgba(18,63,145,.07); }
+
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-talavera-cream text-gray-800 font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+<!-- NAVBAR -->
+<nav class="bg-white/95 backdrop-blur-sm shadow-md sticky top-0 z-50 border-b-2 border-talavera-blue">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-3 min-h-[90px]">
+            <div class="flex items-center">
+                <a href="#inicio" class="flex-shrink-0 flex items-center gap-4 group">
+                    <!-- Logo ampliado -->
+                    <img src="img/logo.png" alt="Eco-Hackathon en memoria del Dr. Luis Osorio Olvera" class="logo-ceramic w-16 h-16 sm:w-20 sm:h-20 transition duration-300 group-hover:scale-105">
+                    <div class="hidden sm:flex flex-col">
+                        <span class="font-serif font-bold text-xl md:text-2xl text-talavera-blue leading-none">Eco-Hackathon</span>
+                        <span class="text-xs md:text-sm text-gray-500 font-medium tracking-wider uppercase mt-1">En memoria del Dr. Luis Osorio Olvera</span>
+                    </div>
+                </a>
+            </div>
+            <div class="hidden sm:flex sm:space-x-8 items-center">
+                <a href="#inicio" class="text-gray-700 hover:text-talavera-blue px-3 py-2 rounded-md font-medium transition border-b-2 border-transparent hover:border-talavera-blue">Inicio</a>
+                <a href="#acerca-de" class="text-gray-700 hover:text-talavera-blue px-3 py-2 rounded-md font-medium transition border-b-2 border-transparent hover:border-talavera-blue">Acerca de</a>
+                <a href="https://forms.gle/pbZwV752gQ9UFmQHA" target="_blank" class="bg-talavera-blue text-white px-5 py-2.5 rounded font-medium hover:bg-blue-800 transition shadow-sm">Registrarse</a>
+            </div>
+            <div class="flex items-center sm:hidden">
+                <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-talavera-blue hover:bg-blue-50 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden sm:hidden bg-white border-t border-gray-200">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+            <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-talavera-blue hover:bg-blue-50">Inicio</a>
+            <a href="#acerca-de" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-talavera-blue hover:bg-blue-50">Acerca de</a>
+            <a href="https://forms.gle/pbZwV752gQ9UFmQHA" target="_blank" class="block px-3 py-2 rounded-md text-base font-medium text-talavera-blue hover:bg-blue-50">Registrarse</a>
+        </div>
+    </div>
+</nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+
+        <!-- HERO SECTION -->
+        <section id="inicio" class="bg-talavera-pattern py-14 md:py-20 border-b border-gray-200 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-[minmax(260px,390px)_1fr] gap-12 items-center">
+                    <div class="flex justify-center">
+                        <div class="hero-ceramic">
+                            <img src="img/ecohackathon circular webp.jpeg" alt="..." class="logo-ceramic w-75 h-75 sm:w-80 sm:h-80 md:w-[380px] md:h-[380px] lg:w-[420px] lg:h-[420px]">
+                        </div>
+                    </div>
+
+                    <div class="text-center md:text-left">
+                        <p class="text-talavera-accent font-semibold tracking-widest uppercase mb-3 text-sm">Evento Anual Multisede</p>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-talavera-blue mb-5 leading-tight">
+                            Eco-Hackathon 2026
+                        </h1>
+                        <div class="ceramic-divider md:mx-0 mb-6"></div>
+                        <p class="text-xl md:text-2xl font-serif italic text-gray-600 mb-7">
+                            En memoria del Dr. Luis Osorio Olvera
+                        </p>
+                        <p class="text-lg text-gray-700 mb-9 max-w-2xl md:max-w-xl">
+                            Te invitamos cordialmente a ser parte de este espacio colaborativo enfocado en resolver problemas de programación en R. Descubre más sobre nuestra misión y la vida del Dr. Osorio en nuestra sección <a href="#acerca-de" class="text-talavera-blue font-semibold underline decoration-2 underline-offset-4 hover:text-blue-800">Acerca de</a>.
+                        </p>
+                        <div class="flex justify-center md:justify-start gap-4 flex-wrap">
+                            <a href="https://forms.gle/pbZwV752gQ9UFmQHA" target="_blank" class="bg-talavera-blue text-white px-8 py-3 rounded text-lg font-semibold hover:bg-blue-800 transition shadow-lg flex items-center gap-2">
+                                <i class="fas fa-ticket-alt"></i> Registrarse ahora
+                            </a>
+                            <a href="#acerca-de" class="border-2 border-talavera-blue text-talavera-blue px-8 py-3 rounded text-lg font-semibold hover:bg-blue-50 transition flex items-center gap-2">
+                                <i class="fas fa-info-circle"></i> Conocer más
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AVISOS Y DETALLES DEL EVENTO -->
+        <section class="py-16 bg-talavera-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-talavera-blue mb-4">Información del evento</h2>
+                    <div class="w-24 h-1 bg-talavera-accent mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+                    
+                    <!-- TARJETA 1: Información General y Sedes -->
+                    <div class="talavera-border bg-talavera-white p-6 sm:p-8 shadow-sm info-card">
+                        <h3 class="text-xl font-bold text-talavera-blue mb-6 flex items-center gap-2">
+                            <i class="fas fa-calendar-check text-talavera-accent"></i> Información del evento
+                        </h3>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-calendar text-gray-400 mt-1 w-5"></i>
+                                <div><strong class="text-gray-800">Fecha:</strong> 03 de noviembre de 2026</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-clock text-gray-400 mt-1 w-5"></i>
+                                <div><strong class="text-gray-800">Horario:</strong> 3:00 pm a 5:00 pm</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-users text-gray-400 mt-1 w-5"></i>
+                                <div><strong class="text-gray-800">Modalidad:</strong> Presencial en cualquiera de las sedes.</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas  fa-exclamation-circle text-gray-400 mt-1 w-5"></i>
+                                <div><strong class="text-gray-800">Cupo limitado</strong></div>
+                            </li>
+                        </ul>
+
+                        <!-- Subsección Sedes -->
+                        <div class="border-t border-gray-200 pt-6">
+                            <h4 class="text-lg font-bold text-talavera-blue mb-4 flex items-center gap-2">
+                                <i class="fas fa-map-marker-alt text-talavera-accent"></i> Sedes
+                            </h4>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- CDMX -->
+                                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                                    <div>
+                                        <h5 class="font-bold text-talavera-blue mb-1">CDMX</h5>
+                                        <p class="text-sm text-gray-600 mb-3">Instituto de Ecología (UNAM)</p>
+                                    </div>
+                                    <a href="https://maps.app.goo.gl/iPehJxXRV7L1N1HC9" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-talavera-blue bg-blue-50 hover:bg-talavera-blue hover:text-white py-2 px-3 rounded transition text-center flex items-center justify-center gap-1">
+                                        <i class="fas fa-directions"></i> Ver en Google Maps
+                                    </a>
+                                </div>
+
+                                <!-- Xalapa -->
+                                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                                    <div>
+                                        <h5 class="font-bold text-talavera-blue mb-1">Xalapa, Ver.</h5>
+                                        <p class="text-sm text-gray-600 mb-3">Inst. de Neuroetología e Inst. de Investigaciones Biológicas (UV)</p>
+                                    </div>
+                                    <a href="https://maps.app.goo.gl/ZAagX6joJfZ6RaE97" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-talavera-blue bg-blue-50 hover:bg-talavera-blue hover:text-white py-2 px-3 rounded transition text-center flex items-center justify-center gap-1">
+                                        <i class="fas fa-directions"></i> Ver en Google Maps
+                                    </a>
+                                </div>
+
+                                <!-- Mérida -->
+                                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                                    <div>
+                                        <h5 class="font-bold text-talavera-blue mb-1">Mérida, Yuc.</h5>
+                                        <p class="text-sm text-gray-600 mb-3">Instituto de Ecología (UNAM)</p>
+                                    </div>
+                                    <a href="https://maps.app.goo.gl/CoYEzPcAUaLX5BbT8" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-talavera-blue bg-blue-50 hover:bg-talavera-blue hover:text-white py-2 px-3 rounded transition text-center flex items-center justify-center gap-1">
+                                        <i class="fas fa-directions"></i> Ver en Google Maps
+                                    </a>
+                                </div>
+
+                                <!-- Puebla -->
+                                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                                    <div>
+                                        <h5 class="font-bold text-talavera-blue mb-1">Puebla</h5>
+                                        <p class="text-sm text-gray-600 mb-3">Benemérita Universidad Autónoma de Puebla (BUAP)</p>
+                                    </div>
+                                    <a href="https://maps.app.goo.gl/sLiZC1kD7TR8i4c28?g_st=ac" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-talavera-blue bg-blue-50 hover:bg-talavera-blue hover:text-white py-2 px-3 rounded transition text-center flex items-center justify-center gap-1">
+                                        <i class="fas fa-directions"></i> Ver en Google Maps
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TARJETA 2: Requisitos y Paquetes de R -->
+                    <div class="talavera-border bg-talavera-white p-6 sm:p-8 shadow-sm info-card">
+                        <h3 class="text-xl font-bold text-talavera-blue mb-6 flex items-center gap-2">
+                            <i class="fas fa-laptop-code text-talavera-accent"></i> Requisitos y formato
+                        </h3>
+                        
+                        <div class="space-y-6 text-gray-700">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Formato de esta edición:</h4>
+                                <p class="text-sm leading-relaxed">Colaborativo y sin componente competitivo. Cada persona asiste con problemas propios de programación en R y recibe apoyo de organizadores y voluntarios.</p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">¿Qué debes llevar?</h4>
+                                <ul class="list-disc list-inside text-sm space-y-1 text-gray-600">
+                                    <li>Tu propia laptop.</li>
+                                    <li>Tener instalado y actualizado R y RStudio.</li>
+                                    <li>Un termo (Evento cero basura, habrá agua y café).</li>
+                                </ul>
+                            </div>
+
+                            <!-- Bloque de Paquetes Recomendados -->
+                            <div class="bg-gray-50 border border-gray-200 p-4 rounded-lg">
+                                <h4 class="font-bold text-talavera-blue text-sm mb-2 flex items-center gap-2">
+                                    <i class="fab fa-r-project"></i> Paquetes de R recomendados:
+                                </h4>
+                                <p class="text-xs text-gray-600 mb-3">
+                                    Para aprovechar al máximo la jornada, te sugerimos instalar previamente estos paquetes en R:
+                                </p>
+                                <div class="bg-gray-900 text-gray-100 p-3 rounded text-xs font-mono overflow-x-auto mb-2">
+                                    <code>install.packages(c("tidyverse", "sf", "terra", "ggplot2", "ENMeval", "predicts", "maxnet", "wallace", "rgbif", "CoordinateCleaner", "tidyterra", "patchwork", "usethis", "renv"))</code>
+                                </div>
+                                <p class="text-xs text-gray-500 mb-4">
+                                    Si la versión de CRAN de <code class="font-mono">ENMeval</code> se queda atrás, puedes instalar la más reciente con
+                                    <code class="font-mono">remotes::install_github("jamiemkass/ENMeval")</code>.
+                                </p>
+
+                                <h5 class="font-bold text-gray-900 text-xs mb-2">Paquetes útiles según el tipo de problema (haz clic para desplegar):</h5>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+                                    <details class="group bg-white border border-gray-200 rounded p-3">
+                                        <summary class="font-bold text-gray-900 text-xs flex items-center gap-2 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+                                            <i class="fa-solid fa-box-open text-talavera-accent"></i> Instalación y depuración 
+                                            <i class="fas fa-chevron-down ml-auto text-gray-400 transition-transform group-open:rotate-180"></i>
+                                        </summary>
+                                        <ul class="space-y-1.5 text-xs mt-3">
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">renv</code> <span class="text-gray-600">— entornos con versiones fijas</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">remotes</code> <span class="text-gray-600">— instalar desde GitHub</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">sessioninfo</code> <span class="text-gray-600">— reportar versiones exactas</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">testthat</code> <span class="text-gray-600">— pruebas unitarias</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">rlang</code> <span class="text-gray-600">— mensajes de error claros</span></li>
+                                        </ul>
+                                    </details>
+                                    <details class="group bg-white border border-gray-200 rounded p-3">
+                                        <summary class="font-bold text-gray-900 text-xs flex items-center gap-2 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+                                            <i class="fa-solid fa-broom text-talavera-accent"></i> Datos y limpieza 
+                                            <i class="fas fa-chevron-down ml-auto text-gray-400 transition-transform group-open:rotate-180"></i>
+                                        </summary>
+                                        <ul class="space-y-1.5 text-xs mt-3">
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">dplyr / tidyr</code> <span class="text-gray-600">— manipulación de datos</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">readr</code> <span class="text-gray-600">— lectura eficiente de CSV</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">purrr</code> <span class="text-gray-600">— iterar funciones en listas</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">janitor</code> <span class="text-gray-600">— limpieza de nombres</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">rgbif / spocc</code> <span class="text-gray-600">— descarga de GBIF</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">CoordinateCleaner</code> <span class="text-gray-600">— depuración espacial</span></li>
+                                        </ul>
+                                    </details>
+                                    <details class="group bg-white border border-gray-200 rounded p-3">
+                                        <summary class="font-bold text-gray-900 text-xs flex items-center gap-2 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+                                            <i class="fa-solid fa-earth-americas text-talavera-accent"></i> Modelación de nicho 
+                                            <i class="fas fa-chevron-down ml-auto text-gray-400 transition-transform group-open:rotate-180"></i>
+                                        </summary>
+                                        <ul class="space-y-1.5 text-xs mt-3">
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">predicts</code> <span class="text-gray-600">— Maxent, Bioclim, Domain</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">maxnet</code> <span class="text-gray-600">— Maxent en R puro</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">ENMeval</code> <span class="text-gray-600">— evaluación y ajuste</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">wallace</code> <span class="text-gray-600">— interfaz reproducible</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">flexsdm / biomod2</code> <span class="text-gray-600">— modelos de ensamble</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">ecospat</code> <span class="text-gray-600">— traslape de nichos</span></li>
+                                        </ul>
+                                    </details>
+                                    <details class="group bg-white border border-gray-200 rounded p-3">
+                                        <summary class="font-bold text-gray-900 text-xs flex items-center gap-2 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+                                            <i class="fa-solid fa-map text-talavera-accent"></i> Mapas y gráficos 
+                                            <i class="fas fa-chevron-down ml-auto text-gray-400 transition-transform group-open:rotate-180"></i>
+                                        </summary>
+                                        <ul class="space-y-1.5 text-xs mt-3">
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">ggplot2</code> <span class="text-gray-600">— gráficos base</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">sf</code> <span class="text-gray-600">— datos vectoriales</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">terra</code> <span class="text-gray-600">— manejo de ráster</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">tidyterra</code> <span class="text-gray-600">— ráster en ggplot2</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">patchwork</code> <span class="text-gray-600">— arreglos de paneles</span></li>
+                                            <li><code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded text-talavera-blue font-mono">leaflet</code> <span class="text-gray-600">— mapas interactivos</span></li>
+                                        </ul>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SEMINARIO DE APERTURA (Bloque alineado) -->
+<div class="mt-12 bg-talavera-blue text-white rounded-lg shadow-xl overflow-hidden relative">
+    <div class="absolute top-0 right-0 p-4 opacity-20">
+        <i class="fas fa-video text-6xl"></i>
+    </div>
+    <div class="p-8 md:p-10 flex flex-col md:flex-row items-center gap-8 relative z-10">
+        <!-- Se aumentó de w-24 h-24 (96px) a w-36 h-36 en móvil y w-44 h-44 (176px) en pantallas medianas/grandes -->
+        <div class="flex-shrink-0 w-36 h-36 md:w-44 md:h-44 bg-white/20 rounded-full flex items-center justify-center border-4 border-white/60 p-1 shadow-lg">
+            <img src="img/jorge soberon.jpeg" alt="Dr. Jorge Soberón Mainero" class="w-full h-full rounded-full object-cover">
+        </div>
+        <div>
+            <span class="bg-talavera-accent text-talavera-blue text-xs font-bold px-3 py-1 rounded uppercase tracking-wider mb-3 inline-block">Seminario de Apertura</span>
+            <h3 class="text-2xl md:text-3xl font-serif font-bold mb-2">Plática especial con el Dr. Jorge Soberón Mainero</h3>
+            <p class="text-blue-100 text-lg mb-4">
+                Del Departamento de Ecología y Biología Evolutiva de la Universidad de Kansas, Estados Unidos.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm font-medium">
+                <span class="bg-black/20 px-3 py-1 rounded"><i class="far fa-calendar-alt mr-2"></i>Mismo día (03 de Nov)</span>
+                <span class="bg-black/20 px-3 py-1 rounded"><i class="far fa-clock mr-2"></i>2:00 PM hora CDMX</span>
+                <span class="bg-black/20 px-3 py-1 rounded"><i class="fas fa-globe mr-2"></i>Transmisión en Línea</span>                                
+            </div>
+        </div>
+    </div>
+</div>
+
+            </div>
+        </section>
+
+        <!-- ACERCA DE -->
+        <section id="acerca-de" class="py-16 bg-talavera-pattern border-t border-b border-gray-200">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-talavera-blue mb-4">Acerca de</h2>
+                    <p class="text-gray-600">Conoce más sobre el propósito de este evento y el legado que lo inspira.</p>
+                </div>
+
+                <!-- Controles de las Pestañas -->
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                    <button onclick="switchTab('eco-hackaton')" id="btn-eco-hackaton" class="tab-active font-semibold py-3 px-6 rounded border-2 transition duration-300 w-full sm:w-auto text-center flex justify-center items-center gap-2">
+                        <i class="fa-brands fa-pagelines"></i> Eco-Hackathon
+                    </button>
+                    <button onclick="switchTab('luis-osorio')" id="btn-luis-osorio" class="tab-inactive font-semibold py-3 px-6 rounded border-2 transition duration-300 w-full sm:w-auto text-center flex justify-center items-center gap-2">
+                        <i class="fas fa-user-graduate"></i> Dr. Luis Osorio Olvera
+                    </button>
+                </div>
+
+                <!-- CONTENEDOR DE PESTAÑAS -->
+                <div class="bg-talavera-white talavera-border p-6 md:p-10 shadow-lg min-h-[500px]">
+                    
+                    <div id="content-eco-hackaton" class="block animate-fade-in">
+                        <h3 class="text-2xl font-serif font-bold text-talavera-blue mb-6 border-b pb-2">Sobre el Eco-Hackathon</h3>
+                        
+                        <div class="space-y-6 text-gray-700 leading-relaxed">
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-900 mb-2">¿Qué es un hackathon?</h4>
+                                <p>Un hackathon (de "hack" + "marathon") es un evento en el que un grupo de personas, con distintos niveles de experiencia, se reúne durante un tiempo acotado para trabajar de forma intensiva y colaborativa en problemas de programación. En su forma más tradicional es competitivo. El formato también se adapta bien a una versión no competitiva, centrada en el aprendizaje colectivo y la ayuda mutua.</p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-900 mb-2">Objetivo del Eco-Hackathon</h4>
+                                <p>Establecer una actividad anual, multisede, que ofrezca un espacio donde investigadores, estudiantes y colegas puedan acercarse con problemas de programación en R y recibir apoyo directo de otros miembros de la comunidad, en un ambiente de colaboración que honre el estilo de trabajo y la generosidad del Dr. Luis Osorio Olvera.</p>
+                            </div>
+
+                            <div class="bg-blue-50 p-5 rounded border border-blue-100">
+                                <h4 class="font-bold text-lg text-talavera-blue mb-2">Formato de esta edición</h4>
+                                <p>Este hackathon será colaborativo y sin componente competitivo: no habrá equipos que compitan entre sí ni un jurado que premie una solución "ganadora". Cada persona asiste con problemas propios de programación en R y recibe apoyo. La forma de trabajar será libre: cada asistente decide si prefiere resolver su problema de manera individual o formar un pequeño equipo.</p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-900 mb-3">Ejemplos de problemas que puedes traer:</h4>
+                                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-talavera-accent mt-1"></i> <span>Errores al instalar o cargar paquetes (dependencias, versiones).</span></li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-talavera-accent mt-1"></i> <span>Código que no corre o arroja errores inesperados.</span></li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-talavera-accent mt-1"></i> <span>Manejo y limpieza de datos (data wrangling) con tidyverse.</span></li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-talavera-accent mt-1"></i> <span>Ajuste y evaluación de modelos de nicho ecológico (MaxEnt, ENMeval, wallace).</span></li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-talavera-accent mt-1"></i> <span>Flujos de trabajo reproducibles y control de versiones (Git/GitHub).</span></li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-talavera-accent mt-1"></i> <span>Visualización de datos y mapas (ggplot2, sf, terra/raster).</span></li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check-circle text-talavera-accent mt-1"></i> <span>Código lento o que consume demasiada memoria.</span></li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-900 mb-2">Alcance de la actividad</h4>
+                                <p>La propuesta es acotar la actividad a problemas de programación en R. No se ofrecerá soporte para otros lenguajes. La temática ecológica es bienvenida y probablemente predominará de forma natural, pero no será un requisito: cualquier problema de programación en R puede llevarse al evento.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-luis-osorio" class="hidden animate-fade-in">
+    <div class="flex flex-col md:flex-row gap-8 mb-10">
+        <!-- Columna Foto (Circular) -->
+        <div class="md:w-1/3 flex flex-col items-center">
+            <div class="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-talavera-blue shadow-lg mb-4 bg-gray-200 flex-shrink-0">
+                <img src="img/luis-osorio.jpg" alt="Dr. Luis Osorio Olvera" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+            </div>
+            <div class="text-center w-full">
+                <h3 class="font-serif font-bold text-talavera-blue text-lg">Dr. Luis Osorio Olvera</h3>
+                <p class="text-sm text-gray-500 font-medium">Noviembre 1985 - Julio 2026</p>
+            </div>
+        </div>
+        
+        <div class="md:w-2/3 space-y-5 text-gray-700 leading-relaxed">
+            <div class="border-b border-gray-200 pb-4 mb-4">
+                <h3 class="text-2xl font-serif font-bold text-talavera-blue mb-1">Luis Osorio Olvera: más allá del académico</h3>
+                <p class="text-sm font-semibold text-talavera-accent italic">Por Rusby Guadalupe Contreras Díaz</p>
+            </div>
+
+            <p class="text-lg font-serif italic text-gray-900 border-l-4 border-talavera-accent pl-4">
+                Cuando Graciela García Guzmán me pidió que escribiera para el Instituto de Ecología sobre Luis, visto desde mis ojos, dije que sí de inmediato. Sin embargo, después medité en quién querría leer un texto escrito por su viuda —horrible palabra, por cierto—. Finalmente entendí que tal vez querrían saber cómo era Luis, el hombre detrás del científico, porque para conocer su productividad basta con entrar a su perfil en Google Scholar: más de 60 artículos publicados y arriba de 3500 citas. Cifras impresionantes para un joven investigador, pero que poco dicen sobre su gentileza y generosidad.
+            </p>
+
+            <p class="text-sm">
+                Esos números no revelan que seguía disfrutando como un niño a Los Caballeros del Zodiaco, Dragon Ball y los personajes de cómic. Tampoco hablan de su pasión por el café de especialidad, su debilidad por la comida española o su felicidad al convivir con sus afectos. Ni siquiera mencionan su profundo respeto y amor por los animales, reflejado en la conexión que estableció con Miztli, nuestra gatita, quien aún lo llama y extraña sus caricias. Y menos aún sus pequeños rituales cotidianos: escuchar las noticias al despertarse y dejar que el rock de The Killers, Pink Floyd o David Bowie pusiera banda sonora a sus días.
+            </p>
+
+            <p class="text-sm">
+                Conocí a Luis en febrero de 2017. Ambos estudiábamos el doctorado y coincidimos en el laboratorio de Enrique Martínez Meyer. Recuerdo bien nuestro primer encuentro: sus grandes ojos luminosos, su sonrisa y, también, que me pareció muy alto. Los estudiantes de Enrique decían que era su hijo, y no estaban tan alejados de la realidad: ambos eran familia, pero de esa que uno elige, no de aquella con la que la aleatoriedad nos obliga a compartir carga genética. Un lazo que después descubrí que Luis tejía con muchas otras personas, con quienes inicialmente se acercaba por su afinidad académica.
+            </p>
+
+            <p class="text-sm">
+                Podría decir que lo nuestro fue amor a primera vista. Tanto, que en marzo de ese mismo año ya vivíamos juntos —y puede que incluso nos hayamos tardado, porque yo me fui a Morelia tres semanas a un curso—. Creo que internamente ambos sabíamos que la vida era corta, y cuando se sabe, se sabe. Así como lo supieron otros enamorados célebres, como David Bowie e Iman en su momento: ellos también entendieron que solo una enfermedad terrible como el cáncer podría separarlos, igual que a nosotros.
+            </p>
+
+            <p class="text-sm">
+                Luis se hizo biólogo en Puebla, en la Autónoma, motivado por algo inverso a lo que frecuentemente se ve en los estudiantes de nuestra carrera: los números. A él le dijeron que la biología era profundamente matemática, pero después se decepcionó al ver que esa no era una perspectiva frecuente. Esto lo impulsó a estudiar como oyente materias en las licenciaturas en Matemáticas, Física y Computación de la BUAP.
+            </p>
+
+            <p class="text-sm">
+                Esa pasión por los números también lo llevó al Departamento de Matemáticas de la Facultad de Ciencias de la UNAM, con Manuel Falconi Magaña, con quien hizo una bella mancuerna que comenzó en 2008 con una corta estancia de investigación y continuó varios años después en sus estudios de posgrado. Juntos estudiaron cómo se observaban en la naturaleza patrones matemáticos —desde las series de Fibonacci en algunas plantas hasta las respuestas funcionales basadas en modelos depredador-presa y los patrones de distribución a escala macroecológica—.
+            </p>
+
+            <p class="text-sm">
+                Cuando yo lo conocí, estaba muy orgullosa de mis habilidades matemáticas —había sido profesora de estadística a nivel superior durante años—. Sin embargo, Luis estaba en otras ligas: en sus ratos libres resolvía problemas de álgebra lineal y cálculo diferencial e integral, y exploraba cómo estas disciplinas podían explicar los principios subyacentes del mundo vivo. Había hojas y servilletas de papel llenas de ecuaciones por todos los rincones del departamento que compartimos durante ocho años, cerca del Estadio Azteca. Por esa zona, frecuentada por la gente de Televisa para grabar sus programas, estoy segura de que nos utilizaron involuntariamente como extras.
+            </p>
+
+            <p class="text-sm">
+                Durante los primeros meses, escuché a Luis hablar en varias ocasiones sobre la función gama y cómo esta podía reflejar la adecuación de las especies frente a variables ambientales como la temperatura y la precipitación. Posteriormente, esa idea se materializó en el artículo del primer estudiante de doctorado que dirigió, en el cual compartía autoría con otros miembros de esa familia de vida que fue construyendo, como Andrés Lira Noriega y Jorge Soberón Mainero. Con este último, Luis tuvo una estrecha colaboración y, además, compartió el gusto por la ciencia y los animales.
+            </p>
+
+            <p class="text-sm">
+                De esa relación, además de una estancia posdoctoral en Kansas durante 2019, surgieron varios artículos con dedicatoria a Blitzi Soberón, esa pastor alemán que ostenta el título del perro más inteligente que hemos conocido. Con Jorge y Tita, su esposa, compartimos caminatas, comidas, películas y largas charlas que abarcaban desde lo chusco hasta las profundidades de la vida. En los últimos meses de Luis, descubrí que con ellos se había tejido un cariño muy similar al que sienten los padres por sus hijos y viceversa.
+            </p>
+
+            <p class="text-sm">
+                Deben saber que Luis era un eterno enamorado de la UNAM, posiblemente más que muchos que se formaron ahí desde sus más tiernos inicios. Amaba estar dentro de CU. Recuerdo siempre sus palabras: <em>"¡Qué bonita es la UNAM! ¡Qué orgullo pertenecer a ella! ¡Sería un sueño trabajar aquí!"</em>. Creo que lo deseó con tanto fervor que, ese mismo año del posdoctorado y de la pandemia de COVID-19, salió una convocatoria en este Instituto de Ecología en la que buscaban un "ecólogo teórico". Cuando vi la convocatoria, sentí —pese a las dudas de él— que estaba hecha para él. No me equivoqué.
+            </p>
+
+            <p class="text-sm">
+                El Instituto de Ecología le brindó la oportunidad de conocer a miembros maravillosos de su comunidad, como Ella Vázquez Domínguez, Daniel Piñero Dalmau y sus "muelas", con quienes disfrutábamos ver que Daniel y Luis parecían compartir, además del gusto por el café expreso, el mismo guardarropa. Incluso hay fotografías donde lucen la misma ropa sin haberse puesto de acuerdo previamente.
+            </p>
+
+            <p class="text-sm">
+                También durante ese período, Luis llegó a varios estudiantes mediante diversos cursos de modelado de nicho ecológico en distintas instituciones, estudiantes a los que no pensé que marcaría de una manera tan profunda. Aunque era de esperarse: Luis era un fiel creyente de que el conocimiento debe compartirse, y lo hacía con una gran pasión. Un detalle que tal vez muchos no sepan es que también creía firmemente en que "el pan y la sal", así como las tazas de café, debían compartirse.
+            </p>
+
+            <p class="text-sm">
+                Este Instituto y la UNAM significaron mucho para él y para mí; esta comunidad también se transformó para ambos en familia, una familia que nos cobijó desde la llegada de Luis como investigador a la UNAM, así como durante el trayecto de esta terrible enfermedad que nos lo arrebató, familia que también nos acompañó en su velorio y sepelio. Vi muchas caras conocidas esos días, algunos liberamos mariposas en el panteón esperando materializar los deseos que llevaban nuestros corazones, seguro muchos en torno a él.
+            </p>
+
+            <p class="text-sm">
+                Recuerdo que cuando Luis aplicó para la plaza de "ecólogo teórico" en la UNAM, en algún punto Enrique Martínez Meyer sugirió que en su carta de intención se integrara una frase que me ha resonado durante todos estos años, y más ahora: <em>"Soy de la escuela de pensamiento de Robert H. MacArthur"</em>. Durante estos meses he pensado en los paralelismos que tuvo Luis con ese gran personaje de la ecología. Independientemente del eco que pudieron haber dejado ambos en nuestra disciplina, los dos se fueron de este mundo a destiempo privando, a los que nos quedamos, de conocimiento útil para comprender los sistemas biológicos y dejando un vacío en aquellos que los amamos.
+            </p>
+
+            <p class="text-sm">
+                He pensado que posiblemente, más allá de este ámbito científico, ellos completaron un aprendizaje sobre la vida y nuestra permanencia en el mundo mucho más rápido que los que seguimos aquí. Cuando me toque reencontrarme con Luis lo sabré.
+            </p>
+
+            <p class="text-sm">
+                Pero, mientras tanto, quiero agradecer a todos aquellos que hicieron posible que quienes lo amamos pudiéramos darle una despedida amable, una "buena muerte" —como decía la madre de la tanatología, Elisabeth Kübler-Ross—, rodeado de amor y en nuestra casa. Vida me faltará para agradecerles.
+            </p>
+        </div>
+    </div>
+
+    <!-- NUEVA SECCIÓN: Links de Interés -->
+<div class="border-t border-gray-200 pt-8 mt-8">
+    <h4 class="text-xl font-serif font-bold text-talavera-blue mb-4 flex items-center gap-2">
+        <i class="fas fa-link text-talavera-accent"></i> Links de interés
+    </h4>
+    
+    <!-- Perfiles y Repositorios -->
+    <p class="text-sm text-gray-600 mb-4">
+        Explora el trabajo académico y los repositorios de código del Dr. Luis Osorio Olvera:
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <!-- Google Scholar -->
+        <a href="https://scholar.google.com/citations?user=qFjBII8AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white hover:border-talavera-blue hover:shadow-md transition group">
+            <div class="w-10 h-10 rounded-full bg-blue-50 text-talavera-blue flex items-center justify-center font-bold text-lg group-hover:bg-talavera-blue group-hover:text-white transition flex-shrink-0">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm text-gray-900 group-hover:text-talavera-blue transition">Google Scholar</h5>
+                <p class="text-xs text-gray-500">Perfil de citas y artículos</p>
+            </div>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/luismurao" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white hover:border-talavera-blue hover:shadow-md transition group">
+            <div class="w-10 h-10 rounded-full bg-gray-100 text-gray-800 flex items-center justify-center font-bold text-lg group-hover:bg-gray-800 group-hover:text-white transition flex-shrink-0">
+                <i class="fab fa-github"></i>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm text-gray-900 group-hover:text-talavera-blue transition">GitHub</h5>
+                <p class="text-xs text-gray-500">Repositorios y paquetes de R</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Publicaciones In Memoriam -->
+    <p class="text-sm text-gray-600 mb-4 border-t border-gray-100 pt-6">
+        Semblanzas y notas en memoria publicadas en revistas:
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- OIKOS -->
+        <a href="https://publicaciones.ecologia.unam.mx/oikos4/index.php/en/numeros-anteriores/luis-osorio" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white hover:border-talavera-blue hover:shadow-md transition group">
+            <div class="w-10 h-10 rounded-full bg-amber-50 text-talavera-accent flex items-center justify-center font-bold text-lg group-hover:bg-talavera-accent group-hover:text-white transition flex-shrink-0">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm text-gray-900 group-hover:text-talavera-blue transition">In Memoriam</h5>
+                <p class="text-xs text-gray-500">Texto por Jorge Soberón en la Revista Oikos</p>
+            </div>
+        </a>
+    </div>
+</div>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRO Y PREGUNTAS FRECUENTES -->
+        <section class="py-16 bg-talavera-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    
+                    <!-- Columna Izquierda: Registro y Redes -->
+                    <div id="registro" class="flex flex-col justify-center">
+                        <div class="text-center lg:text-left mb-8">
+                            <h2 class="text-3xl font-serif font-bold text-talavera-blue mb-4">Únete al evento</h2>
+                            <p class="text-gray-600 mb-8">Asegura tu lugar en cualquiera de nuestras sedes. El registro es completamente gratuito.</p>
+                            
+                            <a href="https://forms.gle/pbZwV752gQ9UFmQHA" target="_blank" class="inline-block w-full sm:w-auto bg-talavera-blue text-white text-center px-10 py-4 rounded-md text-xl font-bold hover:bg-blue-800 transition shadow-lg transform hover:-translate-y-1">
+                                <i class="fas fa-user-plus mr-2"></i> Formulario de registro
+                            </a>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-gray-200">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 text-center lg:text-left">Síguenos en nuestras redes</h3>
+                            <div class="flex justify-center lg:justify-start gap-4">
+                                <a href="https://www.facebook.com/labecounam/" target="_blank" class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xl hover:bg-blue-600 hover:text-white transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="https://www.instagram.com/ecohackathon_/" target="_blank" class="w-12 h-12 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-xl hover:bg-pink-600 hover:text-white transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Buzón de Contacto -->
+                    <div class="bg-talavera-light p-8 rounded-lg talavera-border shadow-sm">
+                        <h3 class="text-2xl font-serif font-bold text-talavera-blue mb-6">Buzón de comentarios</h3>
+                        
+                        <!-- Reemplaza "TU_FORM_ID" por el código que te da Formspree -->
+                        <form action="https://formspree.io/f/xbglewnq" method="POST" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                                <!-- Nota: name="name" añadido -->
+                                <input type="text" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-talavera-blue focus:border-talavera-blue outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
+                                <!-- Nota: name="email" añadido -->
+                                <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-talavera-blue focus:border-talavera-blue outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tu pregunta o comentario</label>
+                                <!-- Nota: name="message" añadido -->
+                                <textarea name="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-talavera-blue focus:border-talavera-blue outline-none transition resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-talavera-accent text-white font-bold py-2 px-4 rounded hover:bg-yellow-600 transition">
+                                Enviar mensaje
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+                
+                <!-- PREGUNTAS FRECUENTES -->
+                <div class="mt-20 max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-serif font-bold text-center text-talavera-blue mb-8">Preguntas frecuentes</h2>
+                    
+                    <div class="space-y-4">
+                        <details class="group bg-white border border-gray-200 rounded p-4 shadow-sm cursor-pointer [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex justify-between items-center font-medium text-gray-900 list-none">
+                                <span>¿Tiene algún costo de inscripción?</span>
+                                <span class="transition group-open:rotate-180">
+                                    <i class="fas fa-chevron-down text-talavera-blue"></i>
+                                </span>
+                            </summary>
+                            <p class="text-gray-600 mt-3 border-t pt-3">No, el Eco-Hackathon es un evento completamente gratuito. Solo requerimos tu registro previo para organizar los espacios en las sedes.</p>
+                        </details>
+                        
+                        <details class="group bg-white border border-gray-200 rounded p-4 shadow-sm cursor-pointer [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex justify-between items-center font-medium text-gray-900 list-none">
+                                <span>¿Necesito ser experto en R para asistir?</span>
+                                <span class="transition group-open:rotate-180">
+                                    <i class="fas fa-chevron-down text-talavera-blue"></i>
+                                </span>
+                            </summary>
+                            <p class="text-gray-600 mt-3 border-t pt-3">¡Para nada! El evento está diseñado para personas con distintos niveles de experiencia. Puedes traer un problema básico o avanzado; la comunidad está para ayudar.</p>
+                        </details>
+
+                        <details class="group bg-white border border-gray-200 rounded p-4 shadow-sm cursor-pointer [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex justify-between items-center font-medium text-gray-900 list-none">
+                                <span>¿Qué pasa si uso Python u otro lenguaje?</span>
+                                <span class="transition group-open:rotate-180">
+                                    <i class="fas fa-chevron-down text-talavera-blue"></i>
+                                </span>
+                            </summary>
+                            <p class="text-gray-600 mt-3 border-t pt-3">En esta edición, el alcance está acotado exclusivamente a problemas de programación en R. No podremos ofrecer soporte para otros lenguajes.</p>
+                        </details>
+                        
+                        <details class="group bg-white border border-gray-200 rounded p-4 shadow-sm cursor-pointer [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex justify-between items-center font-medium text-gray-900 list-none">
+                                <span>¿Puedo ver el seminario de apertura si no asisto al hackathon?</span>
+                                <span class="transition group-open:rotate-180">
+                                    <i class="fas fa-chevron-down text-talavera-blue"></i>
+                                </span>
+                            </summary>
+                            <p class="text-gray-600 mt-3 border-t pt-3">Sí, la plática de Jorge Soberón será transmitida en línea a las 2:00 PM y será de acceso público para cualquier persona interesada.</p>
+                        </details>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-talavera-blue text-white py-10 border-t-8 border-talavera-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                    <i class="fa-brands fa-r-project text-2xl text-talavera-accent"></i>
+                    <h2 class="text-xl font-serif font-bold">Eco-Hackathon</h2>
+                </div>
+                <p class="text-blue-200 text-sm">En memoria del Dr. Luis Osorio Olvera (1985-2026)</p>
+            </div>
+            <div class="text-center md:text-right text-sm text-blue-200">
+                <p>&copy; 2026 Comité Organizador del Eco-Hackathon.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function switchTab(tabName) {
+            const btnEco = document.getElementById('btn-eco-hackaton');
+            const btnLuis = document.getElementById('btn-luis-osorio');
+            const contentEco = document.getElementById('content-eco-hackaton');
+            const contentLuis = document.getElementById('content-luis-osorio');
+
+            if (tabName === 'eco-hackaton') {
+                btnEco.className = 'tab-active font-semibold py-3 px-6 rounded border-2 transition duration-300 w-full sm:w-auto text-center flex justify-center items-center gap-2';
+                btnLuis.className = 'tab-inactive font-semibold py-3 px-6 rounded border-2 transition duration-300 w-full sm:w-auto text-center flex justify-center items-center gap-2';
+                contentEco.classList.remove('hidden');
+                contentEco.classList.add('block');
+                contentLuis.classList.remove('block');
+                contentLuis.classList.add('hidden');
+            } else {
+                btnLuis.className = 'tab-active font-semibold py-3 px-6 rounded border-2 transition duration-300 w-full sm:w-auto text-center flex justify-center items-center gap-2';
+                btnEco.className = 'tab-inactive font-semibold py-3 px-6 rounded border-2 transition duration-300 w-full sm:w-auto text-center flex justify-center items-center gap-2';
+                contentLuis.classList.remove('hidden');
+                contentLuis.classList.add('block');
+                contentEco.classList.remove('block');
+                contentEco.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showMessage() {
+            const msg = document.getElementById('form-message');
+            msg.classList.remove('hidden');
+            setTimeout(() => {
+                msg.classList.add('hidden');
+                document.querySelector('form').reset();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
